@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>4610C Notebook Grading</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <h2>4610C Notebook Grading</h2>
+      </aside>
+      <main class="main">
+        <div id="chat" class="chat">
+          <div class="system">Upload a PDF notebook and a rubric to convert & grade.</div>
+        </div>
+
+        <form id="convertForm" class="controls">
+          <label>Notebook PDF</label>
+          <input type="file" id="pdfInput" name="pdf" accept="application/pdf" />
+          <button type="submit">Convert</button>
+        </form>
+
+        <form id="gradeForm" class="controls">
+          <label>Rubric (JSON)</label>
+          <input type="file" id="rubricInput" name="rubric" accept="application/json,application/*" />
+          <input type="hidden" id="lastNotebookPath" />
+          <button type="submit">Grade Last Converted</button>
+        </form>
+      </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+  </body>
+  </html>

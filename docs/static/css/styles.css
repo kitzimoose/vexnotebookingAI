@@ -1,0 +1,21 @@
+:root{
+  --bg:#0b1220;
+  --panel:#0f1724;
+  --muted:#9aa4b2;
+  --accent:#10a37f;
+  --text:#dbe7ef;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,Helvetica,Arial; background:var(--bg);color:var(--text);height:100vh}
+.app{display:flex;height:100vh}
+.sidebar{width:260px;padding:20px;background:var(--panel);border-right:1px solid rgba(255,255,255,0.02)}
+.sidebar h2{margin:0;font-size:18px}
+.main{flex:1;padding:20px;display:flex;flex-direction:column}
+.chat{flex:1;overflow:auto;padding:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-radius:8px}
+.chat .system{color:var(--muted);margin-bottom:8px}
+.chat .user{background:#071722;padding:10px;border-radius:8px;margin:8px 0}
+.chat .assistant{background:#122d2a;padding:10px;border-radius:8px;margin:8px 0}
+.chat .error{background:#3a1111;color:#ffd1d1;padding:10px;border-radius:8px;margin:8px 0}
+.controls{display:flex;gap:8px;align-items:center;margin-top:12px}
+.controls input[type=file]{color:var(--muted)}
+.controls button{background:var(--accent);border:none;padding:8px 12px;color:white;border-radius:6px}
