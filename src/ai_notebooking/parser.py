@@ -1,8 +1,6 @@
 import io
 import re
-from typing import List
-import io
-import re
+import textwrap
 from typing import List
 from pdfminer.high_level import extract_text
 import nbformat
@@ -55,7 +53,9 @@ def text_to_notebook_cells(text: str) -> List[nbformat.NotebookNode]:
     """
     cells: List[nbformat.NotebookNode] = []
 
-    # Normalize line endings and split into lines
+    # Remove common leading indentation (helps with indented triple-quoted test strings),
+    # normalize line endings and split into lines
+    text = textwrap.dedent(text)
     lines = [ln.rstrip() for ln in text.replace('\r\n', '\n').replace('\r', '\n').split('\n')]
 
     # Group lines into blocks separated by blank lines
@@ -86,14 +86,15 @@ def text_to_notebook_cells(text: str) -> List[nbformat.NotebookNode]:
         return False
 
     def looks_like_heading(block: List[str]) -> bool:
-        # Single short line or a first-line that matches known section words
-        if len(block) == 0:
+        # only treat single-line blocks as headings (avoid misclassifying short paragraphs)
+        if len(block) != 1:
             return False
         first = block[0].strip()
         if first.startswith('#'):
             return True
         if len(first) < 100:
             low = first.lower()
+            word_count = len(low.split())
             # numeric headings like '1.' or '2.1.'
             if re.match(r'^[0-9]+(\.[0-9]+)*\.?$', low) or re.match(r'^[0-9]+(\.[0-9]+)*\.', first):
                 return True
@@ -101,7 +102,8 @@ def text_to_notebook_cells(text: str) -> List[nbformat.NotebookNode]:
                 return True
             # phrase headings like 'Design' or 'Programming'
             for kw in heading_keywords:
-                if low.startswith(kw) or (' ' + kw + ' ') in (' ' + low + ' '):
+                # accept keywords appearing in short single-line headings only
+                if word_count <= 6 and kw in low:
                     return True
             # ALL CAPS is often a heading
             if first.isupper() and len(first.split()) <= 6:
